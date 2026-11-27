@@ -57,14 +57,13 @@ const PLAYERS = [
 
 // [white, black, "1-0" / "0-1" / "draw"]; optional weight multiplies a session's rating changes
 const SESSIONS = [
-  { week: 1, date: "2026-10-07", weight: 1.5, games: [
+  { week: 1, date: "2026-10-07", games: [
     ["mincheng", "john",      "1-0"],
     ["william",  "nicole",    "1-0"],
     ["soumya",   "stefan",    "1-0"],
     ["kai",      "levi",      "1-0"],
     ["nikolay",  "eric",      "draw"],
     ["andrew",   "bilal",     "1-0"],
-    ["mujtaba",  "narain",    "1-0"],
     ["galaxy",   "caitlin",   "draw"],
     ["dennis",   "hadi",      "1-0"],
     ["galaxy",   "william",   "1-0"],
@@ -109,6 +108,33 @@ const SESSIONS = [
     ["soumya",   "stefan",    "1-0"],
     ["andrew",   "ryan",      "1-0"],
     ["tristan",  "hadi",      "1-0"]
+  ]},
+  { week: 4, date: "2026-11-04", games: [
+    ["vishesh",  "karan",     "1-0"],
+    ["karan",    "vishesh",   "0-1"],
+    ["vishesh",  "karan",     "1-0"],
+    ["hadi",     "tristan",   "1-0"],
+    ["tristan",  "hadi",      "1-0"],
+    ["mujtaba",  "nikolay",   "1-0"],
+    ["nikolay",  "mujtaba",   "1-0"],
+    ["soumya",   "dennis",    "1-0"],
+    ["dennis",   "soumya",    "0-1"],
+    ["andrew",   "mincheng",  "1-0"],
+    ["stefan",   "alexander", "1-0"],
+    ["michael",  "tristan",   "draw"]
+  ]},
+  { week: 5, date: "2026-11-25", games: [
+    ["hadi",     "vishesh",   "1-0"],
+    ["vishesh",  "hadi",      "0-1"],
+    ["hadi",     "vishesh",   "1-0"],
+    ["vishesh",  "hadi",      "0-1"],
+    ["kai",      "dennis",    "1-0"],
+    ["dennis",   "kai",       "0-1"],
+    ["dennis",   "kai",       "1-0"],
+    ["kai",      "dennis",    "0-1"],
+    ["soumya",   "alexander", "1-0"],
+    ["michael",  "tristan",   "draw"],
+    ["karan",    "stefan",    "draw"]
   ]}
 ];
 </script>
@@ -196,6 +222,11 @@ h1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; }
 .finding { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
 .finding strong { color: var(--text); font-weight: 600; }
 .stamp { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.notice {
+  margin: 0 0 var(--gap); padding: 12px 16px; border: 1px solid var(--border); border-left: 0;
+  border-radius: 8px; background: var(--surface); color: var(--text);
+}
+.notice strong { font-weight: 600; color: var(--accent); }
 .error { margin: 0 0 16px; padding: 10px 12px; border-radius: 6px; background: #ffedea; color: #831c1e; }
 
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: var(--gap); align-items: start; }
@@ -314,6 +345,7 @@ tbody tr.sel .name { color: var(--accent-ink); }
     </div>
     <span class="stamp num" id="stamp"></span>
   </div>
+  <p class="notice"><strong>Ratings revised.</strong> We've corrected errors in earlier rating calculations, so some ratings have changed. The team for our first matchday will be decided before week 5.</p>
   <div id="errors"></div>
 
   <div class="layout">
